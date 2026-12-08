@@ -1,10 +1,5 @@
 import { Schema, model } from 'mongoose';
-
-
-const TAGS = [
-  'Work', 'Personal', 'Meeting', 'Shopping', 'Ideas',
-  'Travel', 'Finance', 'Health', 'Important', 'Todo',
-];
+import { TAGS } from '../constants/tags.js';
 
 const noteSchema = new Schema(
   {
