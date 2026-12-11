@@ -9,7 +9,7 @@ export const registerUser = async (req, res) => {
 
   const userExists = await User.findOne({ email: email });
   if (userExists) {
-    throw createHttpError(404, 'Email in use');
+    throw createHttpError(400, 'Email in use');
   }
   const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -29,12 +29,12 @@ export const loginUser = async (req, res) => {
   const { email, password } = req.body;
   const user = await User.findOne({ email: email });
   if (!user) {
-    throw createHttpError(404, 'Invalid credentials');
+    throw createHttpError(401, 'Invalid credentials');
   }
   const isValidPassword = await bcrypt.compare(password, user.password);
 
   if (!isValidPassword) {
-    throw createHttpError(404, 'Invalid credentials');
+    throw createHttpError(401, 'Invalid credentials');
   }
 
   await Session.deleteOne({ userId: user._id });
