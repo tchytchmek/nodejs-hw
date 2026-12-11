@@ -21,4 +21,16 @@ const userSchema = new Schema(
   { timestamps: true },
 );
 
-export const User = model("User", userSchema);
+userSchema.methods.toJSON = function () {
+  const obj = this.toObject();
+  delete obj.password;
+  return obj;
+};
+
+userSchema.pre('save', function () {
+  if(!this.username){
+    this.username = this.email;
+  }
+});
+
+export const User = model('User', userSchema);
