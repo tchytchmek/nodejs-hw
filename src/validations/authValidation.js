@@ -12,8 +12,7 @@ export const registerUserSchema = {
   }),
 };
 
-
-export const loginUserSchema  = {
+export const loginUserSchema = {
   [Segments.BODY]: Joi.object().keys({
     email: Joi.string().email().required(),
     password: Joi.string().required(),
@@ -21,14 +20,14 @@ export const loginUserSchema  = {
 };
 
 export const requestResetEmailSchema = {
-   [Segments.BODY]: Joi.object().keys({
+  [Segments.BODY]: Joi.object().keys({
     email: Joi.string().email().required(),
   }),
 };
 
 export const resetPasswordSchema = {
   [Segments.BODY]: Joi.object().keys({
-    password: Joi.string().required(),
+    password: Joi.string().min(8).required(),
     token: Joi.string().required(),
   }),
 };
