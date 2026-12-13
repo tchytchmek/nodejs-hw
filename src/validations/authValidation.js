@@ -19,3 +19,16 @@ export const loginUserSchema  = {
     password: Joi.string().required(),
   }),
 };
+
+export const requestResetEmailSchema = {
+   [Segments.BODY]: Joi.object().keys({
+    email: Joi.string().email().required(),
+  }),
+};
+
+export const resetPasswordSchema = {
+  [Segments.BODY]: Joi.object().keys({
+    password: Joi.string().required(),
+    token: Joi.string().required(),
+  }),
+};
